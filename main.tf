@@ -1,6 +1,6 @@
 # Correcao primeira issue
 resource "aws_flow_log" "example" {
-  log_destination      = "arn:aws:s3:::terraform-state-bdiedrich-clc16-us-east-1-an"
+  log_destination      = "arn:aws:s3:::terraform-state-bdiedrich-clc16-us-east-1"
   log_destination_type = "s3"
   traffic_type         = "ALL"
   vpc_id               = aws_vpc.clc_vpc.id
@@ -76,7 +76,7 @@ resource "aws_eip" "eip_nat_gw_1a" {
   domain   = "vpc"
 }
 
-## Cria o nat gateway da zona de disponibilidade 1A ## 
+## Cria o nat gateway da zona de disponibilidade 1A ##
 resource "aws_nat_gateway" "nat_gw_1a" {
   allocation_id = aws_eip.eip_nat_gw_1a.id
   subnet_id     = aws_subnet.public_subnet_1a.id
